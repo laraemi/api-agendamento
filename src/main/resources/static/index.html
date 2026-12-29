@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda da clínica</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+  <header>
+    <h1>Agenda da clínica</h1>
+    <p>Demonstração da API, com pessoas inventadas. Tente marcar em um horário ocupado para ver a recusa.</p>
+  </header>
+
+  <main>
+    <section class="agenda" aria-labelledby="dia">
+      <div class="controles">
+        <div class="dia">
+          <button type="button" id="anterior" aria-label="Dia anterior">←</button>
+          <h2 id="dia"></h2>
+          <button type="button" id="proximo" aria-label="Próximo dia">→</button>
+        </div>
+        <label>Marcar para
+          <select id="paciente"></select>
+        </label>
+      </div>
+      <p id="aviso" role="status"></p>
+      <div class="rolagem">
+        <table id="tabela"></table>
+      </div>
+    </section>
+
+    <section class="conversa" aria-labelledby="titulo-conversa">
+      <h2 id="titulo-conversa">Última conversa com a API</h2>
+      <p id="pedido"></p>
+      <pre id="enviado" hidden></pre>
+      <p id="codigo"></p>
+      <pre id="recebido" tabindex="0" aria-label="Resposta em JSON"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="agenda.js"></script>
+</body>
+</html>
