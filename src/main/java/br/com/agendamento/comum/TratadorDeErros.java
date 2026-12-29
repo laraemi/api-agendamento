@@ -12,12 +12,13 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-/** Transforma os erros em respostas padronizadas (RFC 9457) e em português. */
+/** Transforma os erros em respostas padronizadas (RFC 9457), com as mensagens da agenda em português. */
 @RestControllerAdvice
 public class TratadorDeErros extends ResponseEntityExceptionHandler {
 
@@ -71,6 +72,13 @@ public class TratadorDeErros extends ResponseEntityExceptionHandler {
             TypeMismatchException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         return ResponseEntity.badRequest().body(problema(HttpStatus.BAD_REQUEST, "Dados inválidos",
                 "O valor \"" + e.getValue() + "\" não está no formato esperado."));
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(
+            MissingServletRequestParameterException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.badRequest().body(problema(HttpStatus.BAD_REQUEST, "Dados inválidos",
+                "Informe \"" + e.getParameterName() + "\" no endereço."));
     }
 
     private static ProblemDetail problema(HttpStatus status, String titulo, String detalhe) {

@@ -100,5 +100,8 @@ class CadastrosApiTest extends BaseDeTeste {
         abrir("/api/horarios?data=amanha")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("O valor \"amanha\" não está no formato esperado."));
+        abrir("/api/horarios")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Informe \"data\" no endereço."));
     }
 }
